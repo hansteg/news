@@ -108,6 +108,9 @@
     else if (!quiet && dayNo(c.date) >= dayNo(now)) s += " Details soon.";
     return s + "</li>";
   }
+  function headline(s) {
+    return '<h2 style="font-size:1.25em;line-height:1.3;margin:0 0 .35em">' + s + "</h2>";
+  }
   function build(now) {
     var tours = {}, groups = [], exact = {};
     DATA.concerts.forEach(function (c) { if (c.tour && c.date.length === 10) exact[c.tour] = 1; });
@@ -149,11 +152,11 @@
     }
     var news = DATA.news.filter(function (n) { return !n.until || n.until >= now; })
       .map(function (n) { return "<li>" + markdown(n.text) + "</li>"; }).join("");
-    var parts = news ? ["<ul>" + news + "</ul>"] : [];
+    var parts = news ? [headline("NEWS") + "<ul>" + news + "</ul>"] : [];
     var shows = lists(up);
     var old = lists(recent);
     if (old.length) { old[0] = "<b>Recent</b>" + (/^<b>/.test(old[0]) ? "<br>" : "") + old[0]; shows = shows.concat(old); }
-    if (shows.length) { shows[0] = '<h2 style="font-size:1.25em;line-height:1.3;margin:0 0 .35em">CONCERTS</h2>' + shows[0]; parts = parts.concat(shows); }
+    if (shows.length) { shows[0] = headline("CONCERTS") + shows[0]; parts = parts.concat(shows); }
     return parts.join("<br>");
   }
   function show() {
