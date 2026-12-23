@@ -150,9 +150,10 @@
     var news = DATA.news.filter(function (n) { return !n.until || n.until >= now; })
       .map(function (n) { return "<li>" + markdown(n.text) + "</li>"; }).join("");
     var parts = news ? ["<ul>" + news + "</ul>"] : [];
-    parts = parts.concat(lists(up));
+    var shows = lists(up);
     var old = lists(recent);
-    if (old.length) { old[0] = "<b>Recent</b>" + (/^<b>/.test(old[0]) ? "<br>" : "") + old[0]; parts = parts.concat(old); }
+    if (old.length) { old[0] = "<b>Recent</b>" + (/^<b>/.test(old[0]) ? "<br>" : "") + old[0]; shows = shows.concat(old); }
+    if (shows.length) { shows[0] = '<h2 style="font-size:1.25em;line-height:1.3;margin:0 0 .35em">CONCERTS</h2>' + shows[0]; parts = parts.concat(shows); }
     return parts.join("<br>");
   }
   function show() {
