@@ -133,7 +133,8 @@
   }
   function show() {
     var el = document.getElementById("ht-news");
-    if (el && !el.getAttribute("data-done")) { el.setAttribute("data-done", "1"); el.innerHTML = build(today()); }
+    // Remember "filled" outside the HTML: the Cargo editor saves whatever it finds in the page.
+    if (el && !el.htFilled) { el.htFilled = true; el.innerHTML = build(today()); }
   }
   if (typeof module !== "undefined" && module.exports) { module.exports = { build: build }; return; }
   show();
