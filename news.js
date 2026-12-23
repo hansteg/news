@@ -50,13 +50,13 @@
  ],
  "news": [
   {
-   "text": "New Album on Modulisme: **Dark Circuits Orchestra plays Niblock**, see [here](https://tammen.org/Dark-Circuits-Orchestra-plays-Niblock). Now including a review by Igloo Magazine."
+   "text": "New Album on Modulisme: **Dark Circuits Orchestra plays Niblock**, see [here](https://tammen.org/Dark-Circuits-Orchestra-plays-Niblock). Includes a review by Igloo Magazine."
   },
   {
    "text": "New Album on Armonia: **Bruce Gremo & Hans Tammen 7 Ekstases**, see [here](https://tammen.org/7-Ekstases)."
   },
   {
-   "text": "New Album **Turbulences** with Matthias Kaiser,  Georg Wissel & Uli Phillipp on Where is the Zeitgeist, see [here](https://tammen.org/Turbulences)."
+   "text": "New Album on Where is the Zeitgeist: **Turbulences** with Matthias Kaiser,  Georg Wissel & Uli Phillipp, see [here](https://tammen.org/Turbulences)."
   }
  ]
 }, KEEP = 7;
