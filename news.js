@@ -38,6 +38,7 @@
    "title": "Duo with Christoph Irmer",
    "date": "2027-05-23",
    "time": "12:00",
+   "venue": "Kowald Ort",
    "city": "Wuppertal",
    "tour": "Germany May 2027"
   },
