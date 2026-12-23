@@ -35,9 +35,10 @@
    "tour": "Germany May 2027"
   },
   {
-   "title": "Concert in Wuppertal",
+   "title": "Duo with Christoph Irmer",
    "date": "2027-05-23",
    "time": "12:00",
+   "city": "Wuppertal",
    "tour": "Germany May 2027"
   },
   {
