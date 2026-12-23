@@ -14,7 +14,7 @@
    "date": "2027-01-19",
    "time": "19:00",
    "venue": "Main Drag Music",
-   "lineup": "Trevor Bajus Session Band; Crazy Makers (David First, Jeff Tobias, Scott Smith); Sound Poetry: Katherine Liberovskaya; Chris Cochrane, Mike Pride, Ka Baird"
+   "lineup": "Trevor Deke Bajus; Crazy Makers (David First, Jeff Tobias, Scott Smith); Katherine Liberovskaya (Zaum Poetry); Chris Cochrane, Mike Pride & Ka Baird"
   },
   {
    "title": "CD Release concert w/ Steve Swell & Deric Dickens",
@@ -22,9 +22,30 @@
    "venue": "iBeam"
   },
   {
-   "title": "European Concerts",
-   "date": "2027-05",
-   "tour": "Europe 2027"
+   "title": "Solo + HCL Ensemble",
+   "date": "2027-05-21",
+   "city": "Oldenburg",
+   "tour": "Germany May 2027"
+  },
+  {
+   "title": "Trio with Erhard Hirt & Hainer Wörmann",
+   "date": "2027-05-22",
+   "time": "20:00",
+   "venue": "MusikerInitiative Bremen",
+   "tour": "Germany May 2027"
+  },
+  {
+   "title": "Concert in Wuppertal",
+   "date": "2027-05-23",
+   "time": "12:00",
+   "tour": "Germany May 2027"
+  },
+  {
+   "title": "Dark Circuits Orchestra (workshop & concert)",
+   "date": "2027-05-25",
+   "venue": "Catalyst",
+   "city": "Berlin",
+   "tour": "Germany May 2027"
   }
  ],
  "news": [
@@ -70,7 +91,7 @@
     var a = t.split(":"), h = +a[0];
     return (h % 12 || 12) + (a[1] === "00" ? "" : ":" + a[1]) + (h < 12 ? "am" : "pm");
   }
-  function line(c, now) {
+  function line(c, now, quiet) {
     var a = c.date.split("-");
     if (a.length === 2) {
       return "<li><b>" + MONTH[a[1] - 1] + " " + a[0] + "</b>: " + esc(c.title) +
@@ -84,7 +105,7 @@
     if (c.lineup) s += ", with " + esc(c.lineup);
     s += /[.!?]$/.test(s) ? "" : ".";
     if (c.link) s += " Details " + anchor(esc(c.link), "here") + ".";
-    else if (dayNo(c.date) >= dayNo(now)) s += " Details soon.";
+    else if (!quiet && dayNo(c.date) >= dayNo(now)) s += " Details soon.";
     return s + "</li>";
   }
   function build(now) {
@@ -101,11 +122,11 @@
     var up = [], recent = [];
     groups.forEach(function (g) {
       if (g.key) { up.push(g); return; }
-      g.items.sort(function (x, y) { return x.date + (x.time || "") < y.date + (y.time || "") ? -1 : 1; });
+      g.items.sort(function (x, y) { return x.date + (x.time || "99") < y.date + (y.time || "99") ? -1 : 1; });
       var last = g.items[g.items.length - 1].date;
       if (last >= now) {
         var next = g.items.filter(function (c) { return c.date >= now; })[0];
-        g.key = next.date + (next.time || "");
+        g.key = next.date + (next.time || "99");
         up.push(g);
       } else if (dayNo(now) - dayNo(last) <= KEEP) { g.key = last; recent.push(g); }
     });
@@ -116,8 +137,11 @@
       var out = [], open = [];
       function flush() { if (open.length) { out.push("<ul>" + open.join("") + "</ul>"); open = []; } }
       gs.forEach(function (g) {
-        var ls = g.items.map(function (c) { return line(c, now); }).join("");
-        if (g.tour) { flush(); out.push("<b>" + esc(g.tour) + "</b><ul>" + ls + "</ul>"); }
+        // A tour without any links says "details soon" once, in its heading.
+        var bare = g.tour && !g.items.some(function (c) { return c.link; });
+        var ongoing = g.items[g.items.length - 1].date >= now;
+        var ls = g.items.map(function (c) { return line(c, now, bare); }).join("");
+        if (g.tour) { flush(); out.push("<b>" + esc(g.tour) + "</b>" + (bare && ongoing ? " (details soon)" : "") + "<ul>" + ls + "</ul>"); }
         else open.push(ls);
       });
       flush();
