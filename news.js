@@ -3,6 +3,13 @@
   var DATA = {
  "concerts": [
   {
+   "title": "Lecture: Laschamps Excursion for Third Eye Orchestra",
+   "date": "2026-12-30",
+   "time": "18:00",
+   "venue": "Harvestworks, on Zoom",
+   "link": "https://www.harvestworks.org/event/hans-tammens-laschamps-excursion-for-third-eye-orchestra-ideas-history-and-influences/"
+  },
+  {
    "title": "Shelley Hirsch, Hans Tammen & Ken Filiano",
    "date": "2027-01-07",
    "time": "20:30",
